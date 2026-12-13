@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemini ChatGPT Theme</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      padding: 14px;
+      background-color: #212121;
+      color: #ececec;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .version {
+      font-size: 11px;
+      color: #8e8ea0;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .row-stack {
+      padding: 8px 0;
+    }
+    .label {
+      color: #ececec;
+      font-weight: 500;
+      display: block;
+    }
+    .sublabel {
+      font-size: 11px;
+      color: #b4b4b4;
+      margin-top: 2px;
+      display: block;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #424242;
+      transition: background-color 0.15s ease;
+      border-radius: 9999px;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: transform 0.15s ease;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #10a37f;
+    }
+    input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+    .segmented {
+      display: flex;
+      background-color: #171717;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 3px;
+      margin-top: 6px;
+      gap: 3px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #b4b4b4;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .seg-btn:hover {
+      color: #ffffff;
+    }
+    .seg-btn.active {
+      background-color: #2f2f2f;
+      color: #ffffff;
+    }
+    .controls.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: #8e8ea0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Gemini ChatGPT Theme</span>
+    <span class="version">v1.1.0</span>
+  </div>
+
+  <div class="row">
+    <div>
+      <span class="label">Enable Theme</span>
+      <span class="sublabel">Apply instantly on Gemini tabs</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="enabledToggle" aria-label="Enable Gemini ChatGPT Theme" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div id="subControls" class="controls">
+    <div class="row-stack">
+      <span class="label">Scope</span>
+      <div class="segmented" data-group="mode">
+        <button type="button" class="seg-btn active" data-value="full">Full UI</button>
+        <button type="button" class="seg-btn" data-value="markdown">Markdown Only</button>
+      </div>
+    </div>
+
+    <div class="row-stack">
+      <span class="label">Color Theme</span>
+      <div class="segmented" data-group="theme">
+        <button type="button" class="seg-btn active" data-value="auto">Auto</button>
+        <button type="button" class="seg-btn" data-value="dark">Dark</button>
+        <button type="button" class="seg-btn" data-value="light">Light</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <span class="label">Hide Gemini Avatar</span>
+        <span class="sublabel">Flush ChatGPT message alignment</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="hideAvatarToggle" aria-label="Hide Gemini Avatar" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="footer">Changes apply live to open Gemini tabs</div>
+  <script src="popup.js"></script>
+</body>
+</html>
